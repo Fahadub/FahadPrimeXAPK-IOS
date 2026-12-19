@@ -1,0 +1,67 @@
+/* The pairing page on the PC: an instruction sheet, read from a metre away. */
+
+body { min-height: 100vh; }
+.sheet-page { max-width: 1060px; margin: 0 auto; padding: 28px 40px 40px; display: flex; flex-direction: column; gap: 30px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 17px; }
+.brand b { font-weight: 600; }
+.pc { font-weight: 500; }
+
+.mark { width: 21px; height: 30px; color: var(--ink); flex: none; display: block; }
+.mark .tip { fill: var(--signal); stroke: var(--signal); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.col-qr { display: flex; flex-direction: column; gap: 16px; }
+h1 { font-size: 40px; line-height: 1.12; }
+.lead { font-size: 18px; max-width: 30em; }
+
+.qr-frame { position: relative; margin: 14px 0 0; width: min(100%, 360px); aspect-ratio: 1; padding: 22px; background: #fff; border-radius: 6px; }
+.qr-frame img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.corner { position: absolute; width: 30px; height: 30px; border: 0 solid var(--signal); }
+.corner.tl { top: -10px; left: -10px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 8px; }
+.corner.tr { top: -10px; right: -10px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 8px; }
+.corner.bl { bottom: -10px; left: -10px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 8px; }
+.corner.br { bottom: -10px; right: -10px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 8px; }
+.qr-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; max-width: 380px; }
+.qr-meta .mono { word-break: break-all; }
+.qr-meta .btn { min-height: 34px; padding: 4px 10px; color: var(--signal); }
+
+.col-side { display: flex; flex-direction: column; gap: 28px; padding-top: 10px; }
+.block { display: flex; flex-direction: column; gap: 10px; }
+.code { font-size: 64px; letter-spacing: 0.06em; font-weight: 500; line-height: 1.1; direction: ltr; text-align: start; white-space: nowrap; }
+.code .gap { display: inline-block; width: 0.45em; }
+[dir="rtl"] .code { text-align: right; }
+
+.nets { display: flex; flex-direction: column; gap: 8px; }
+.net { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--tile-2); border-radius: 16px; background: var(--panel); cursor: pointer; }
+.net input { accent-color: var(--signal); width: 18px; height: 18px; margin: 0; }
+.net-text { flex: 1; display: flex; flex-direction: column; }
+.net-text b { font-weight: 600; }
+.net-text .mono { font-size: 14px; color: var(--ink-2); direction: ltr; text-align: start; }
+[dir="rtl"] .net-text .mono { text-align: right; }
+.net:has(input:checked) { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.net .tag { margin-inline-start: auto; }
+
+.devs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.devs li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.devs li:last-child { border-bottom: 0; }
+.devs .faint { margin-inline-start: auto; font-size: 13px; }
+.devs .empty { color: var(--ink-3); }
+
+.joined { font-size: 16px; font-weight: 500; }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid var(--line); padding-top: 26px; }
+.how-col { display: flex; flex-direction: column; gap: 8px; }
+.how-n { font-size: 13px; color: var(--signal); font-weight: 500; }
+.how h2, .extra h2 { font-size: 18px; }
+.how p, .extra p { color: var(--ink-2); font-size: 15px; }
+.extra { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 22px 24px; }
+.extra > div { display: flex; flex-direction: column; gap: 8px; }
+.foot { border-top: 1px solid var(--line); padding-top: 14px; }
+
+@media (max-width: 860px) {
+  .sheet-page { padding: 20px; }
+  .grid, .how, .extra { grid-template-columns: 1fr; gap: 28px; }
+  h1 { font-size: 30px; }
+  .code { font-size: 44px; }
+}

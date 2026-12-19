@@ -1,0 +1,2 @@
+# Nothing to install. The PC program only uses the Python standard library and what comes with Windows.
+# If you happen to have Pillow installed it's used as a backup for the screen pictures, but you don't need it.

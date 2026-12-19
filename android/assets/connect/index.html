@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- The app's own first page: the PCs on this network, the QR scanner and the address field.
+     It wears the remote's styles (../web is server/web, copied in by build.sh). -->
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="../web/base.css">
+<link rel="stylesheet" href="../web/app.css">
+<link rel="stylesheet" href="connect.css">
+<title>Remote v2</title>
+<script src="jsQR.js" defer></script>
+<script src="connect.js" defer></script>
+</head>
+<body>
+
+<section class="screen screen-pair" id="screen-list">
+  <div class="pair-col">
+    <div class="brand">
+      <img src="../web/icons/logo.svg" alt="" width="52" height="52">
+      <div class="brand-text"><b><span data-t="brand"></span> <span class="ver">v2.3</span></b><small data-t="lead"></small></div>
+      <button class="lang-pill" type="button" id="btnLang"></button>
+    </div>
+
+    <div class="tile scan tap" role="button" tabindex="0" id="btnResume" hidden>
+      <span class="tg blue" data-icon="screen"></span>
+      <span class="tx"><b id="resumeTitle"></b><small data-t="resume_sub"></small></span>
+      <span class="end chev" data-icon="chev"></span>
+    </div>
+
+    <div class="seclbl" data-t="pcs"></div>
+    <div class="lst" id="pcList"></div>
+
+    <div class="note danger" id="err" role="alert" hidden></div>
+
+    <div class="tile scan tap" role="button" tabindex="0" id="btnScan">
+      <span class="tg blue" data-icon="camera"></span>
+      <span class="tx"><b data-t="scan"></b><small data-t="scan_sub"></small></span>
+      <span class="end chev" data-icon="chev"></span>
+    </div>
+
+    <div class="or" data-t="or"></div>
+
+    <form class="addr" id="addrForm" autocomplete="off">
+      <input class="field" id="addr" dir="ltr" inputmode="decimal" placeholder="192.168.1.23" autocapitalize="off"
+             autocorrect="off" spellcheck="false" enterkeyhint="go" data-t-aria="addr">
+      <button class="btn blue" type="submit" data-t="connect"></button>
+    </form>
+
+    <div class="grow"></div>
+    <div class="tile steps" id="help">
+      <div class="step"><span class="n" data-n="1"></span><div><b data-t="step1"></b><small class="ltr">start_pc_remote.bat</small></div></div>
+      <div class="step"><span class="n" data-n="2"></span><div><b data-t="step2"></b><small data-t="step2_sub"></small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen screen-boot" id="screen-connecting" hidden>
+  <img class="boot-logo" src="../web/icons/logo.svg" alt="" width="64" height="64">
+  <p class="muted small" id="connectingText"></p>
+  <button class="btn quiet" type="button" id="btnCancel" data-t="cancel"></button>
+</section>
+
+<section class="scanner" id="scanner" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="scan-top"><button class="rb" type="button" id="btnScanClose" data-icon="close" data-t-aria="close"></button></div>
+  <div class="scan-bottom">
+    <p id="scanHint" data-t="scan_hint"></p>
+    <div class="scan-error" id="scanError" hidden>
+      <p id="scanErrorText"></p>
+      <button class="btn blue" type="button" id="btnCamSettings" data-t="open_settings" hidden></button>
+    </div>
+  </div>
+</section>
+
+<div class="dialog" id="dialog" hidden>
+  <div class="dimmer" data-dialog-close></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="grab"></div>
+    <div class="sheet-body" id="dlgBody"></div>
+  </div>
+</div>
+
+</body>
+</html>

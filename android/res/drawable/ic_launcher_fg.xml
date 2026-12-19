@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- server/web/icons/logo.svg without its blue square, sized for the adaptive icon's safe zone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="672" android:viewportHeight="672">
+    <group android:translateX="80" android:translateY="80">
+        <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="20" android:strokeLineJoin="round"
+            android:pathData="M271.5 191.5L313.9 233.9A212 212 0 0 1 164 296L164 236A152 152 0 0 0 271.5 191.5ZM339.4 259.4L386 306L223 348.1L164 410L164 332A248 248 0 0 0 339.4 259.4Z" />
+        <path android:fillColor="#0F172A" android:strokeColor="#0F172A" android:strokeWidth="20" android:strokeLineJoin="round"
+            android:pathData="M164 84L246 166A116 116 0 0 1 164 200Z" />
+    </group>
+</vector>

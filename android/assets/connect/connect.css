@@ -1,0 +1,61 @@
+/* The connect page: the remote's own look (base.css, app.css) plus the few things only this page has.
+   No flex gap, inset, min() or aspect-ratio here, so a WebView that was never updated draws it too. */
+
+.ver {
+  display: inline-block; vertical-align: 4px; -webkit-margin-start: 4px; margin-inline-start: 4px; padding: 1px 9px;
+  border-radius: 999px; background: var(--blue-soft); color: var(--blue-tx); font-size: 13px; font-weight: 800;
+  line-height: 1.6; direction: ltr; unicode-bidi: isolate;
+}
+.tap { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.tile.tap:active { -webkit-filter: brightness(1.15); filter: brightness(1.15); }
+.scan .chev svg { width: 20px; height: 20px; }
+[dir="rtl"] .chev svg { -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+
+/* the list of PCs */
+.li.tap:active { background: var(--tile-2); }
+.li .ico.off { background: var(--tile-3); color: var(--mu); }
+.li .end .forget { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--mu); margin: -6px; }
+.li .end .forget:active { background: var(--tile-3); }
+.li small .ip { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; }
+.li.quiet b { font-weight: 400; color: var(--tx-2); }
+.li.again b { color: var(--blue-tx); font-weight: 700; }
+.li .ico.ghost { background: transparent; color: var(--blue-tx); }
+
+/* type the address */
+.addr { display: flex; }
+.addr .field { flex: 1; min-width: 0; font-family: var(--mono); text-align: left; }
+.addr .field::placeholder { font-family: var(--mono); }
+.addr .btn { flex: none; padding: 0 22px; -webkit-margin-start: 8px; margin-inline-start: 8px; }
+
+/* connecting */
+.screen-boot .btn.quiet { margin-top: 8px; }
+
+/* the QR scanner: the camera fills the screen, a square shows where the code goes */
+.scanner { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; background: #000; color: #fff; overflow: hidden; }
+.scanner video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.scanner .frame {
+  position: absolute; left: 50%; top: 46%; width: 68vw; height: 68vw; max-width: 340px; max-height: 340px;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  border-radius: 28px; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.45);
+}
+@media (orientation: landscape) { .scanner .frame { width: 68vh; height: 68vh; } }
+.scanner .frame i { position: absolute; width: 44px; height: 44px; border: 4px solid #fff; }
+.scanner .frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 28px; }
+.scanner .frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 28px; }
+.scanner .frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 28px; }
+.scanner .frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 28px; }
+.scan-top { position: absolute; top: 14px; left: 14px; }
+[dir="rtl"] .scan-top { left: auto; right: 14px; }
+.scan-top .rb { background: rgba(28, 28, 30, 0.72); color: #fff; width: 46px; height: 46px; }
+.scan-bottom {
+  position: absolute; left: 20px; right: 20px; bottom: 28px; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.scan-bottom > * + * { margin-top: 12px; }
+.scan-bottom p { font-size: 15px; line-height: 1.6; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); max-width: 360px; }
+.scan-error {
+  display: flex; flex-direction: column; align-items: center; background: rgba(28, 28, 30, 0.9);
+  border-radius: 22px; padding: 16px; max-width: 380px;
+}
+.scan-error > * + * { margin-top: 12px; }
+.scan-error .btn { min-width: 200px; }

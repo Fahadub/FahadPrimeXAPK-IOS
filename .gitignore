@@ -1,0 +1,8 @@
+# portable Python that start_pc_remote.bat downloads when the PC has none
+runtime/
+
+__pycache__/
+*.pyc
+
+# Android build output
+android/build/

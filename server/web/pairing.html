@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/web/icons/logo.svg">
+<link rel="icon" type="image/png" href="/web/icons/icon-64.png">
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/pairing.css">
+<title>Remote · Pairing</title>
+<script src="/web/pairing.js" defer></script>
+</head>
+<body>
+<div class="sheet-page">
+  <header class="head">
+    <div class="brand">
+      <svg class="mark" viewBox="154 74 242 346" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="20" stroke-linejoin="round"><path d="M271.5 191.5L313.9 233.9A212 212 0 0 1 164 296L164 236A152 152 0 0 0 271.5 191.5ZM339.4 259.4L386 306L223 348.1L164 410L164 332A248 248 0 0 0 339.4 259.4Z"/><path class="tip" d="M164 84L246 166A116 116 0 0 1 164 200Z"/></svg>
+      <span><b data-t="brand"></b> <span class="faint">·</span> <span class="pc ltr" id="pcName">…</span></span>
+    </div>
+    <div class="seg" id="langSeg"><button type="button" data-v="ar">عربي</button><button type="button" data-v="en">English</button></div>
+  </header>
+
+  <div class="joined note ok" id="joined" role="status" hidden></div>
+
+  <main class="grid">
+    <section class="col-qr">
+      <h1 data-t="title"></h1>
+      <p class="lead muted" data-t="lead"></p>
+      <figure class="qr-frame">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <img id="qr" alt="" width="320" height="320">
+      </figure>
+      <div class="qr-meta">
+        <span class="mono small faint ltr" id="qrUrl"></span>
+        <button class="btn btn-quiet small" type="button" id="btnNew" data-t="new_code"></button>
+      </div>
+      <p class="small faint" id="qrLeft"></p>
+    </section>
+
+    <section class="col-side">
+      <div class="block">
+        <div class="label" data-t="code_label"></div>
+        <div class="code num" id="code">— — — — — —</div>
+        <div class="note warn" id="codePaused" role="status" hidden></div>
+        <p class="small faint" data-t="code_help"></p>
+      </div>
+
+      <div class="block">
+        <div class="label" data-t="net_label"></div>
+        <div class="nets" id="nets" role="radiogroup"></div>
+        <p class="small faint" data-t="net_help"></p>
+      </div>
+
+      <div class="note warn" id="firewall" hidden></div>
+
+      <div class="block">
+        <div class="label"><span data-t="devices_label"></span> <span class="num" id="devCount"></span></div>
+        <ul class="devs" id="devs"></ul>
+      </div>
+    </section>
+  </main>
+
+  <section class="how">
+    <div class="how-col">
+      <span class="how-n num">1</span>
+      <h2 data-t="how1_t"></h2>
+      <p data-t="how1"></p>
+    </div>
+    <div class="how-col">
+      <span class="how-n num">2</span>
+      <h2 data-t="how2_t"></h2>
+      <p data-t="how2"></p>
+    </div>
+    <div class="how-col">
+      <span class="how-n num">3</span>
+      <h2 data-t="how3_t"></h2>
+      <p data-t="how3"></p>
+    </div>
+  </section>
+
+  <section class="extra">
+    <div>
+      <h2 data-t="hotspot_t"></h2>
+      <p data-t="hotspot1"></p>
+      <p data-t="hotspot2"></p>
+    </div>
+    <div>
+      <h2 data-t="android_t"></h2>
+      <p data-t="android1"></p>
+      <p><span data-t="android2"></span> <b class="mono ltr" id="manualAddr"></b></p>
+    </div>
+  </section>
+
+  <footer class="foot small faint">
+    <span data-t="foot"></span> <span class="mono" id="version"></span>
+  </footer>
+</div>
+</body>
+</html>

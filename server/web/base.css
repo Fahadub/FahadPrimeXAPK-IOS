@@ -1,0 +1,193 @@
+/* Wi-Fi Remote: the shared look of the phone app and the PC pairing page.
+   "Control Center": black, big rounded tiles, round buttons that light up blue when they are on.
+   Dark is the default. Light is the same layout on a pale grey page.
+   Type: Almarai for words, IBM Plex Mono for codes and the terminal (both SIL OFL, in fonts/). */
+
+@font-face { font-family: "Almarai"; font-weight: 400; font-display: swap; src: url(fonts/almarai-400-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Almarai"; font-weight: 700; font-display: swap; src: url(fonts/almarai-700-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Almarai"; font-weight: 800; font-display: swap; src: url(fonts/almarai-800-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Almarai"; font-weight: 400; font-display: swap; src: url(fonts/almarai-400-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Almarai"; font-weight: 700; font-display: swap; src: url(fonts/almarai-700-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Almarai"; font-weight: 800; font-display: swap; src: url(fonts/almarai-800-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url(fonts/plexmono-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 500; font-display: swap; src: url(fonts/plexmono-500-latin.woff2) format("woff2"); }
+
+:root {
+  --bg: #000000;
+  --tile: #1c1c1e;
+  --tile-2: #2c2c2e;
+  --tile-3: #3a3a3c;
+  --tx: #ffffff;
+  --tx-2: #d1d1d6;
+  --mu: #8e8e93;
+  --sep: #2c2c2e;
+  --surface: #141416;
+  --surface-line: #242426;
+  --seg-on: #48484a;
+  --sw-off: #39393d;
+  --on-bg: #ffffff;          /* a tile that is on: white, like the phone's own control centre */
+  --on-fg: #1c1c1e;
+  --slider-bg: #1c1c1e;
+  --fill: #ffffff;
+  --fill-ink: #1c1c1e;
+  --blue: #0a84ff;
+  --blue-tx: #5eb0ff;
+  --blue-soft: rgba(10, 132, 255, 0.16);
+  --green: #30d158;
+  --green-tx: #30d158;
+  --green-soft: rgba(48, 209, 88, 0.14);
+  --red: #ff453a;
+  --red-tx: #ff6961;
+  --red-soft: rgba(255, 69, 58, 0.16);
+  --orange: #ff9f0a;
+  --orange-soft: rgba(255, 159, 10, 0.15);
+  --purple: #bf5af2;
+  --teal: #64d2ff;
+  --yellow: #ffd60a;
+  --gray: #636366;
+  --dim: rgba(0, 0, 0, 0.62);
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+  --font: "Almarai", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+  /* Arabic inside mono text falls back to Almarai, not to a spaced-out monospace face */
+  --mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Almarai", monospace;
+  color-scheme: dark;
+
+  /* the older names, still used by the PC pairing page */
+  --paper: var(--bg); --panel: var(--tile); --sunk: var(--tile-2); --ink: var(--tx); --ink-2: var(--mu); --ink-3: var(--gray);
+  --line: var(--sep); --line-2: var(--tile-3); --primary: var(--blue); --on-primary: #fff; --signal: var(--blue-tx);
+  --ok: var(--green-tx); --danger: var(--red-tx); --warn: var(--orange); --r-panel: 22px;
+}
+
+/* light: the same tiles on a pale page (Settings, or Auto on a phone set to light) */
+:root[data-theme="light"] {
+  --bg: #f2f2f7; --tile: #ffffff; --tile-2: #e9e9ee; --tile-3: #d1d1d6; --tx: #000000; --tx-2: #3a3a3c; --mu: #6c6c70;
+  --sep: #e5e5ea; --surface: #ffffff; --surface-line: #dedee3; --seg-on: #ffffff; --sw-off: #e3e3e8; --on-bg: #007aff;
+  --on-fg: #ffffff; --slider-bg: #d1d1d6; --fill: #ffffff; --fill-ink: #1c1c1e; --blue: #007aff; --blue-tx: #0063d1;
+  --blue-soft: rgba(0, 122, 255, 0.12); --green: #34c759; --green-tx: #248a3d; --green-soft: rgba(52, 199, 89, 0.14);
+  --red: #ff3b30; --red-tx: #d70015; --red-soft: rgba(255, 59, 48, 0.12); --orange: #c93400; --orange-soft: rgba(255, 149, 0, 0.14);
+  --purple: #af52de; --teal: #32ade6; --yellow: #ffcc00; --gray: #8e8e93; --dim: rgba(0, 0, 0, 0.32);
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.14); color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --bg: #f2f2f7; --tile: #ffffff; --tile-2: #e9e9ee; --tile-3: #d1d1d6; --tx: #000000; --tx-2: #3a3a3c; --mu: #6c6c70;
+    --sep: #e5e5ea; --surface: #ffffff; --surface-line: #dedee3; --seg-on: #ffffff; --sw-off: #e3e3e8; --on-bg: #007aff;
+    --on-fg: #ffffff; --slider-bg: #d1d1d6; --fill: #ffffff; --fill-ink: #1c1c1e; --blue: #007aff; --blue-tx: #0063d1;
+    --blue-soft: rgba(0, 122, 255, 0.12); --green: #34c759; --green-tx: #248a3d; --green-soft: rgba(52, 199, 89, 0.14);
+    --red: #ff3b30; --red-tx: #d70015; --red-soft: rgba(255, 59, 48, 0.12); --orange: #c93400; --orange-soft: rgba(255, 149, 0, 0.14);
+    --purple: #af52de; --teal: #32ade6; --yellow: #ffcc00; --gray: #8e8e93; --dim: rgba(0, 0, 0, 0.32);
+    --shadow: 0 10px 34px rgba(0, 0, 0, 0.14); color-scheme: light;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--tx);
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+.mono, code, kbd, pre { font-family: var(--mono); }
+.num { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+svg.ic { width: 22px; height: 22px; flex: none; }
+
+h1, h2, h3 { margin: 0; font-weight: 800; }
+p { margin: 0; }
+a { color: var(--blue-tx); text-underline-offset: 3px; }
+
+.muted, .faint { color: var(--mu); }
+.small { font-size: 13px; }
+.label { font-size: 12.5px; color: var(--mu); display: flex; align-items: center; gap: 8px; }
+.panel { background: var(--tile); border-radius: 22px; }
+
+/* buttons: big and rounded, blue for the action, grey for the rest */
+.btn {
+  appearance: none; border: 0; border-radius: 18px; min-height: 54px; padding: 0 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 16px; font-weight: 700; touch-action: manipulation; text-decoration: none; background: var(--tile); color: var(--tx);
+  transition: transform 80ms ease, filter 80ms ease;
+}
+.btn svg { width: 20px; height: 20px; }
+.btn:active { transform: scale(0.98); filter: brightness(1.12); }
+.btn.blue, .btn-ink { background: var(--blue); color: #fff; }
+.btn.gray, .btn-line { background: var(--tile); color: var(--tx); }
+.btn.red, .btn-danger { background: var(--red); color: #fff; }
+.btn.tint { background: var(--blue-soft); color: var(--blue-tx); }
+.btn.quiet, .btn-quiet { background: transparent; color: var(--blue-tx); min-height: 40px; padding: 0 8px; font-weight: 400; font-size: 14px; }
+.btn.danger-text { color: var(--red-tx); }
+.btn.wide, .btn-wide { width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.btn:focus-visible, .field:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* fields */
+.field {
+  width: 100%; min-height: 54px; padding: 0 16px; border-radius: 18px; border: 0; background: var(--tile);
+  font-size: 16px; outline: none; color: var(--tx);
+}
+.field:focus { box-shadow: inset 0 0 0 2px var(--blue); }
+.field::placeholder { color: var(--mu); }
+textarea.field { padding: 14px 16px; min-height: 110px; resize: vertical; line-height: 1.6; }
+select.field {
+  appearance: none; -webkit-appearance: none; padding-inline-end: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--mu) 50%), linear-gradient(135deg, var(--mu) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 24px, calc(100% - 17px) 24px; background-size: 5px 5px; background-repeat: no-repeat;
+}
+[dir="rtl"] select.field { background-position: 17px 24px, 22px 24px; }
+
+/* choose one of a few */
+.seg { display: flex; background: var(--tile); border-radius: 14px; padding: 3px; gap: 3px; }
+.seg button {
+  flex: 1; border: 0; background: transparent; border-radius: 11px; padding: 8px 6px; min-height: 38px;
+  font-size: 13.5px; color: var(--tx-2); touch-action: manipulation; white-space: nowrap;
+}
+.seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--tx); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+
+/* on / off switch (blue when on) */
+.sw {
+  appearance: none; -webkit-appearance: none; width: 51px; height: 31px; border-radius: 16px; background: var(--sw-off);
+  position: relative; flex: none; margin: 0; cursor: pointer; transition: background 0.2s;
+}
+.sw::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); transition: transform 0.2s;
+}
+.sw:checked { background: var(--blue); }
+.sw:checked::after { transform: translateX(20px); }
+
+/* status marks */
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mu); display: inline-block; flex: none; }
+.dot.live { background: var(--green); }
+.dot.signal { background: var(--blue); }
+.dot.off { background: var(--red); }
+
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; background: var(--tile-2); color: var(--tx-2); white-space: nowrap; }
+.tag.ok { background: var(--green-soft); color: var(--green-tx); }
+.tag.warn { background: var(--orange-soft); color: var(--orange); }
+.tag.danger { background: var(--red-soft); color: var(--red-tx); }
+
+.note { border-radius: 16px; padding: 12px 14px; font-size: 14px; background: var(--tile); color: var(--tx-2); line-height: 1.6; }
+.note.ok { background: var(--green-soft); color: var(--green-tx); }
+.note.warn { background: var(--orange-soft); color: var(--orange); }
+.note.danger { background: var(--red-soft); color: var(--red-tx); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* older engines: margins in place of flex gap */
+/* Android WebView before 87 and Safari before 14.1 lay out flex items without gap, and lack inset,
+   min() and aspect-ratio. Newer engines skip all of this. Made by listing every flex rule above. */
+@supports not (inset: 0) {
+  .label > * + * { -webkit-margin-start: 8px; margin-inline-start: 8px; }
+  .btn > * + * { -webkit-margin-start: 8px; margin-inline-start: 8px; }
+  .seg > * + * { -webkit-margin-start: 3px; margin-inline-start: 3px; }
+  .tag > * + * { -webkit-margin-start: 6px; margin-inline-start: 6px; }
+}

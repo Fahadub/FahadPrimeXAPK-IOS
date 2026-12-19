@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Remote">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="/web/icons/icon-180.png">
+<link rel="icon" type="image/svg+xml" href="/web/icons/logo.svg">
+<link rel="icon" type="image/png" href="/web/icons/icon-64.png">
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/app.css">
+<title>Remote</title>
+<script src="/web/app.js" defer></script>
+</head>
+<body>
+
+<!-- first paint while we find out whether this phone is paired -->
+<section class="screen screen-boot" id="screen-boot">
+  <img class="boot-logo" src="/web/icons/logo.svg" alt="" width="64" height="64">
+  <p class="muted small" data-t="boot.wait">…</p>
+</section>
+
+<!-- pairing: scan the QR code on the PC, or type its six digits -->
+<section class="screen screen-pair" id="screen-pair" hidden>
+  <div class="pair-col">
+    <div class="brand">
+      <img src="/web/icons/logo.svg" alt="" width="52" height="52">
+      <div class="brand-text"><b data-t="brand"></b><small data-t="pair.lead"></small></div>
+      <button class="lang-pill" type="button" data-lang-toggle></button>
+    </div>
+
+    <div class="tile steps">
+      <div class="step"><span class="n" data-n="1"></span><div><b data-t="pair.step1"></b><small class="ltr">start_pc_remote.bat</small></div></div>
+      <div class="step"><span class="n" data-n="2"></span><div><b data-t="pair.step2"></b><small data-t="pair.step2_sub"></small></div></div>
+    </div>
+
+    <button class="tile scan" type="button" id="btnHowScan">
+      <span class="tg blue" data-icon="camera"></span>
+      <span class="tx"><b data-t="pair.scan"></b><small data-t="pair.scan_sub"></small></span>
+      <span class="end" data-icon="info"></span>
+    </button>
+
+    <div class="or" data-t="pair.or"></div>
+
+    <form id="codeForm" autocomplete="off">
+      <label class="otp" for="codeInput" dir="ltr">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <input id="codeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-t-aria="pair.code_label">
+      </label>
+    </form>
+    <div class="found" id="pcFound" hidden><i class="dot live"></i><span id="pcFoundText"></span></div>
+    <div class="note danger" id="pairError" role="alert" hidden></div>
+
+    <div class="replace" id="replaceBox" hidden>
+      <p class="cap" data-t="pair.full"></p>
+      <div class="lst" id="replaceList"></div>
+    </div>
+
+    <div class="grow"></div>
+    <div class="tile scan net">
+      <span class="tg" data-icon="wifi"></span>
+      <span class="tx"><b data-t="pair.net"></b><small data-t="pair.net_sub"></small></span>
+    </div>
+    <button class="btn blue wide" type="submit" form="codeForm" id="codeSubmit" data-t="pair.connect"></button>
+    <button class="btn quiet" type="button" id="btnHavePin" data-t="pair.have_pin"></button>
+  </div>
+</section>
+
+<!-- come back with name + PIN -->
+<section class="screen screen-pair" id="screen-pin" hidden>
+  <div class="pair-col">
+    <div class="brand">
+      <img src="/web/icons/logo.svg" alt="" width="52" height="52">
+      <div class="brand-text"><b data-t="pin.title"></b><small data-t="pin.lead"></small></div>
+      <button class="lang-pill" type="button" data-lang-toggle></button>
+    </div>
+    <div class="tile pcbig">
+      <span class="tg blue" data-icon="screen"></span>
+      <div><b class="pc-name-slot ltr-name"></b><small data-t="pin.pc_sub"></small></div>
+    </div>
+    <form class="stack" id="pinForm" autocomplete="off">
+      <label class="lbl2" for="pinName" data-t="pin.name"></label>
+      <div class="field-wrap"><input class="field" id="pinName" autocapitalize="off" autocorrect="off"><span class="fw-ic" data-icon="pencil"></span></div>
+      <label class="lbl2" for="pinValue" data-t="pin.pin"></label>
+      <div class="field-wrap"><input class="field pinf" id="pinValue" type="password" autocomplete="current-password">
+        <button class="fw-ic" type="button" id="btnPinEye" data-icon="eye" data-t-aria="pin.show"></button></div>
+      <p class="cap" data-t="pin.forgot"></p>
+      <div class="note danger" id="pinError" role="alert" hidden></div>
+    </form>
+    <div class="grow"></div>
+    <button class="btn blue wide" type="submit" form="pinForm"><span data-icon="lock"></span><span data-t="pin.go"></span></button>
+    <button class="btn gray wide" type="button" id="btnUseCode" data-t="pin.use_code"></button>
+  </div>
+</section>
+
+<!-- paired: welcome + "add to Home Screen" -->
+<section class="screen screen-pair" id="screen-done" hidden>
+  <div class="pair-col">
+    <div class="done-mark" data-icon="check"></div>
+    <h1 class="pair-title" id="doneTitle"></h1>
+    <p class="muted" id="doneLead"></p>
+    <div class="tile install" id="installIos" hidden>
+      <div class="seclbl" data-t="install.label"></div>
+      <div class="step"><span class="n" data-n="1"></span><span><span data-t="install.ios1"></span> <span class="share-glyph" data-icon="share"></span></span></div>
+      <div class="step"><span class="n" data-n="2"></span><span data-t="install.ios2"></span></div>
+      <div class="step"><span class="n" data-n="3"></span><span data-t="install.ios3"></span></div>
+    </div>
+    <div class="tile install" id="installAndroid" hidden>
+      <div class="seclbl" data-t="install.label"></div>
+      <p class="small" data-t="install.android"></p>
+    </div>
+    <div class="grow"></div>
+    <button class="btn blue wide" type="button" id="btnStart" data-t="done.start"></button>
+  </div>
+</section>
+
+<!-- the remote -->
+<section class="screen screen-main" id="screen-main" hidden>
+
+  <!-- home: big tiles like the phone's control centre -->
+  <section class="page page-home" id="page-home" data-page="home">
+    <header class="top">
+      <button class="top-pc" type="button" id="btnNet">
+        <b class="pc-name-slot ltr-name" id="pcName">…</b>
+        <span class="st" id="pcState"><i class="dot live" id="netDot"></i><span id="pcNet"></span></span>
+      </button>
+      <button class="rb" type="button" id="btnSettings" data-icon="sliders" data-t-aria="settings.title"></button>
+    </header>
+
+    <div class="cc">
+      <div class="tile b22 conn">
+        <button type="button" data-go="screen"><span class="tg blue" data-icon="screen"></span><span data-t="home.screen"></span></button>
+        <button type="button" data-go="pad"><span class="tg blue" data-icon="pad"></span><span data-t="home.pad"></span></button>
+        <button type="button" data-go="keys"><span class="tg" data-icon="keyboard"></span><span data-t="home.keys"></span></button>
+        <button type="button" data-tool="terminal"><span class="tg" data-icon="terminal"></span><span data-t="home.terminal"></span></button>
+      </div>
+      <div class="tile b22 media">
+        <div><small data-t="home.media"></small><b data-t="home.media_sub"></b></div>
+        <div class="ctr" dir="ltr">
+          <button type="button" data-cmd="media.previous" data-icon="prev" data-t-aria="media.previous"></button>
+          <button type="button" class="pl" data-cmd="media.play_pause" data-icon="playpause" data-t-aria="media.play_pause"></button>
+          <button type="button" data-cmd="media.next" data-icon="next" data-t-aria="media.next"></button>
+        </div>
+      </div>
+      <div class="tile b12 slider" id="volTile" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-t-aria="home.volume">
+        <i class="fill" id="volFill"></i><small id="volLabel"></small><span class="sl-ic" id="volIcon"></span>
+      </div>
+      <div class="tile b12 slider" id="speedTile" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-t-aria="settings.speed">
+        <i class="fill" id="speedFill"></i><small id="speedLabel"></small><span class="sl-ic" data-icon="mouse"></span>
+      </div>
+      <button class="tile sq" type="button" data-tool="files"><span data-icon="folder"></span><span data-t="home.files"></span></button>
+      <button class="tile sq" type="button" data-tool="game" id="tileGame"><span data-icon="game"></span><span data-t="home.game"></span></button>
+      <button class="tile sq" type="button" data-tool="notify" id="tileNotify"><span data-icon="bell"></span><span data-t="home.notify"></span></button>
+      <button class="tile sq" type="button" data-cmd="keys.copy"><span data-icon="copy"></span><span data-t="sc.copy"></span></button>
+      <button class="tile sq" type="button" data-cmd="keys.paste"><span data-icon="paste"></span><span data-t="sc.paste"></span></button>
+      <button class="tile sq" type="button" data-cmd="keys.undo"><span data-icon="undo"></span><span data-t="sc.undo"></span></button>
+      <button class="tile sq" type="button" data-cmd="keys.enter"><span data-icon="enter"></span><span>Enter</span></button>
+      <button class="tile sq" type="button" data-tool="devices"><span data-icon="devices"></span><span data-t="home.devices"></span></button>
+      <button class="tile b41 ask cam" type="button" data-tool="webcam" id="tileCam" hidden><span class="sp" data-icon="camera"></span><span class="t"><b data-t="home.webcam"></b><small data-t="home.webcam_sub"></small></span></button>
+      <div class="tile b41 ask">
+        <button class="ask-open" type="button" data-go="ask"><span class="sp" data-icon="spark"></span><span class="t"><b data-t="home.ask"></b><small data-t="home.ask_sub"></small></span></button>
+        <button class="mic" type="button" id="btnHomeMic" data-icon="mic" data-t-aria="ask.voice"></button>
+      </div>
+    </div>
+
+    <div class="pw">
+      <button type="button" data-power="lock"><span class="tg" data-icon="lock"></span><span data-t="power.lock"></span></button>
+      <button type="button" data-power="sleep"><span class="tg" data-icon="moon"></span><span data-t="power.sleep"></span></button>
+      <button type="button" data-power="restart"><span class="tg" data-icon="restart"></span><span data-t="power.restart_short"></span></button>
+      <button type="button" data-power="shutdown" class="red"><span class="tg" data-icon="power"></span><span data-t="power.shutdown"></span></button>
+    </div>
+  </section>
+
+  <!-- touchpad -->
+  <section class="page" id="page-pad" data-page="pad" hidden>
+    <header class="ptop">
+      <button class="rb back" type="button" data-back data-icon="back" data-t-aria="common.back"></button>
+      <div class="ttl"><b data-t="pad.title"></b><small class="live-sub"><i class="dot live"></i><span class="pc-name-slot"></span></small></div>
+      <button class="rb" type="button" data-go="keys" data-icon="keyboard" data-t-aria="home.keys"></button>
+      <button class="rb" type="button" data-go="screen" data-icon="screen" data-t-aria="home.screen"></button>
+    </header>
+    <div class="surface" id="pad" dir="ltr">
+      <span class="finger" hidden></span>
+      <div class="strip" id="padStrip" aria-hidden="true"><span data-icon="up"></span><i></i><span data-icon="down"></span></div>
+      <div class="hint" data-t="pad.hint"></div>
+      <div class="pad-state" hidden></div>
+    </div>
+    <div class="clicks" dir="ltr">
+      <button type="button" id="btnLeft" data-t="pad.left"></button>
+      <button type="button" class="hold" id="btnHold" data-t="pad.hold"></button>
+      <button type="button" id="btnRight" data-t="pad.right"></button>
+    </div>
+    <div class="bar">
+      <button type="button" data-cmd="media.play_pause"><span data-icon="playpause"></span><span data-t="pad.play"></span></button>
+      <button type="button" data-cmd="media.volume_down" data-repeat data-icon="voldown" data-t-aria="media.volume_down"></button>
+      <button type="button" data-cmd="media.volume_up" data-repeat data-icon="volup" data-t-aria="media.volume_up"></button>
+      <button type="button" data-cmd="media.mute" data-icon="mute" data-t-aria="media.mute"></button>
+    </div>
+  </section>
+
+  <!-- typing -->
+  <section class="page" id="page-keys" data-page="keys" hidden>
+    <header class="ptop">
+      <button class="rb back" type="button" data-back data-icon="back" data-t-aria="common.back"></button>
+      <div class="ttl"><b data-t="keys.title"></b><small class="live-sub"><i class="dot live"></i><span class="pc-name-slot"></span></small></div>
+      <button class="rb blue" type="button" id="btnTypeFocus" data-icon="keyboard" data-t-aria="keys.open_keyboard"></button>
+    </header>
+    <div class="typebox" id="typeBox">
+      <textarea id="typeArea" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" data-t-ph="keys.placeholder"></textarea>
+      <div class="foot">
+        <span class="tline" id="typeHint"><i class="dot live"></i><span id="typeHintText"></span></span>
+        <button class="clr" type="button" id="btnTypeClear" data-t="keys.clear"></button>
+        <button class="btn blue send-text" type="button" id="btnSendText" data-t="keys.send" hidden></button>
+      </div>
+    </div>
+    <div class="seg" id="typeMode"><button type="button" data-v="live" data-t="keys.live"></button><button type="button" data-v="send" data-t="keys.send_mode"></button></div>
+    <div class="keys" id="specialKeys" dir="ltr"></div>
+    <div class="rnd" id="mainShortcuts"></div>
+    <div class="seclbl" data-t="keys.more"></div>
+    <div class="chips" id="moreShortcuts"></div>
+    <div class="seclbl" data-t="keys.clipboard"></div>
+    <div class="clip">
+      <button type="button" id="btnClipGet"><span data-icon="download"></span><span data-t="clip.get"></span></button>
+      <button type="button" id="btnClipSet"><span data-icon="upload"></span><span data-t="clip.set"></span></button>
+    </div>
+  </section>
+
+  <!-- live screen -->
+  <section class="page page-screen" id="page-screen" data-page="screen" hidden>
+    <header class="ptop">
+      <button class="rb back" type="button" data-back data-icon="back" data-t-aria="common.back"></button>
+      <div class="ttl"><b data-t="screen.title"></b><small class="live-sub"><i class="dot live"></i><span id="scrSub"></span></small></div>
+      <button class="rb" type="button" id="scrFit" data-icon="fit" data-t-aria="screen.full"></button>
+    </header>
+    <div class="live-scr" id="screenWrap">
+      <div class="screen-stage" id="screenStage"><img id="screenImg" alt="" draggable="false"><img class="part" id="screenDetail" alt="" draggable="false" hidden></div>
+      <span class="badge" id="scrBadge" hidden><i></i><span data-t="screen.live"></span></span>
+      <div class="screen-msg" id="screenMsg"></div>
+      <div class="scr-ov" id="scrOv" hidden>
+        <button type="button" id="ovEye"></button>
+        <div class="ov-set">
+          <button type="button" id="ovExit" data-icon="shrink" data-t-aria="screen.full_exit"></button>
+          <button type="button" id="ovPause"></button>
+          <button type="button" id="ovKeys" data-icon="keyboard" data-t-aria="screen.keyboard"></button>
+          <button type="button" id="ovRight" data-icon="mouse" data-t-aria="screen.right_tap"></button>
+          <button type="button" id="ovZoom" data-icon="zoom" data-t-aria="screen.zoom"></button>
+        </div>
+      </div>
+    </div>
+    <input class="field" id="scrType" hidden autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" data-t-ph="screen.type_ph">
+    <div class="rnd">
+      <button type="button" id="scrPause"><span class="tg" id="scrPauseIc"></span><span id="scrPauseLbl"></span></button>
+      <button type="button" id="scrKeyboard"><span class="tg" data-icon="keyboard"></span><span data-t="screen.keyboard"></span></button>
+      <button type="button" id="scrRight"><span class="tg" data-icon="mouse"></span><span data-t="screen.right_tap"></span></button>
+      <button type="button" id="scrZoom"><span class="tg" data-icon="zoom"></span><span data-t="screen.zoom"></span></button>
+    </div>
+    <div class="seg" id="scrQuality"><button type="button" data-v="80" data-t="screen.q_sharp"></button><button type="button" data-v="50" data-t="screen.q_fast"></button></div>
+    <div class="tile zoomt"><span data-icon="zoom"></span><input class="range" type="range" id="scrZoomRange" min="1" max="5" step="0.05" value="1" dir="ltr" data-t-aria="screen.zoom"><span class="zv" id="scrZoomVal"></span></div>
+    <div class="surface mini" id="pad2" dir="ltr">
+      <span class="finger" hidden></span>
+      <div class="hint" data-t="screen.pad_hint"></div>
+      <div class="pad-state" hidden></div>
+    </div>
+  </section>
+
+  <!-- assistant -->
+  <section class="page page-ask" id="page-ask" data-page="ask" hidden>
+    <header class="ptop">
+      <button class="rb back" type="button" data-back data-icon="back" data-t-aria="common.back"></button>
+      <div class="ttl"><b data-t="ask.title"></b><small class="mu" id="askSub"></small></div>
+      <button class="rb" type="button" id="btnAskClear" data-icon="trash" data-t-aria="ask.clear"></button>
+    </header>
+    <div class="seg" id="askMode"><button type="button" data-v="agent" data-t="ask.mode_agent"></button><button type="button" data-v="control" data-t="ask.mode_control"></button></div>
+    <div class="chat" id="askLog" aria-live="polite">
+      <div class="ask-empty" id="askEmpty">
+        <p class="muted" id="askIntro"></p>
+        <div class="chips" id="askChips"></div>
+      </div>
+    </div>
+    <div class="ask-status" id="askStatus" hidden><span class="spinner" aria-hidden="true"></span><span id="askStatusText"></span></div>
+    <label class="toggle-row"><span data-t="ask.confirm"></span><input class="sw" type="checkbox" id="askConfirm"></label>
+    <form class="askrow" id="askForm" autocomplete="off">
+      <button class="tg" type="button" id="btnMic" data-icon="mic" data-t-aria="ask.voice"></button>
+      <input class="field" id="askInput" autocomplete="off" enterkeyhint="send" data-t-ph="ask.placeholder">
+      <button class="tg blue send" type="submit" id="askSend" data-icon="send" data-t-aria="ask.send"></button>
+    </form>
+  </section>
+
+  <!-- files, terminal, game, notify, devices, settings, help: drawn by the script -->
+  <section class="page page-tool" id="page-tool" data-page="tool" hidden>
+    <header class="ptop">
+      <button class="rb back" type="button" data-back data-icon="back" data-t-aria="common.back"></button>
+      <div class="ttl"><b id="toolTitle"></b><small class="mu" id="toolSub"></small></div>
+      <div class="acts" id="toolActs"></div>
+    </header>
+    <div class="tool-body" id="toolBody"></div>
+  </section>
+</section>
+
+<!-- questions and confirmations: a sheet from the bottom -->
+<div class="dialog" id="dialog" hidden>
+  <div class="dimmer" data-dialog-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <span class="grab"></span>
+    <div class="sheet-body" id="dlgBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
